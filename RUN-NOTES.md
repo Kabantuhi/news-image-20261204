@@ -47,11 +47,16 @@
 - Scenes (13): lead Kyiv mall; Hormuz tanker+mine; Riyadh missile; Kim train; El Niño globe; Sara courtroom; Nvidia chip; Gaza tents+rain; Rockefeller tree; + 4 spot illustrations in the grid (India parliament, Nobel medal, football, earthquake seismograph).
 - Deterministic: no random, no timestamps in the image, fixed data only; PIL PNG output.
 
-## Verification (to fill in)
-- Run 1 sha256 / size / dims:
-- Run 2 sha256 (must match run 1):
-- Kit check (20261128 kit CLI):
-- Repo / commit:
+## Verification (done 4 Dec ~03:01 UTC)
+- Run 1 sha256: dbb5ad0dcd248ca247c770bcad0a5da7c3cbf9eb8d1bdde35c1ec7f840f426a1
+- Run 2 sha256: dbb5ad0dcd248ca247c770bcad0a5da7c3cbf9eb8d1bdde35c1ec7f840f426a1 — DETERMINISTIC MATCH
+- entry.png: 1024×1024 RGB, 190,221 bytes (≤1 MiB). Visually checked: masthead, ticker, lead Kyiv scene + 4 stat chips, 2 scene rows (8 cards), 24-story grid, 7-point timeline, footer — no overlaps after 2 fix rounds (lead body/chips, timeline header, footer lines).
+- Kit check (20261128 kit CLI, --transcripts <this session>): **11 passed, 3 failed, 5 skipped, 5 at submission.**
+  - PASS: snapshot, license_osi (MIT), entrypoint (main.py → python3.13), transcripts_present, transcripts_recorded, thinking_wellformed, thinking_in_window, thinking_reproduces **99.6% authored (559/561, 0 copied, 0 pasted)**, thinking_turns (39), thinking_revised (render.py from 4 write/edit msgs), thinking_own_work.
+  - FAIL (expected, non-blocking for the parent): competition_open — the 20261128 kit's own competition (20261127, deadline 29 Nov) is closed; the real competition 20261204 is open to 6 Dec. thinking_priced — 0 usage rows: subagent sessions get their rows attached by the PARENT via muse.db SELECT + --muse-usage at bundle time (kit fix text says so explicitly). transcripts_run_record — no run record on a loose upload: the bundle writes manifest.run at bundle time.
+  - At-submission (checked at submit): repo public ✓, owner.json committed ✓, repo created 2026-12-04T03:00:40Z (after real opening 00:00Z) ✓, commit pushed ✓.
+- Repo / commit: https://github.com/Kabantuhi/news-image-20261204 @ a64126224100fc2a5ba70ddfff2e1ecd80d1c317 (PUBLIC, homepage set, topic makefun, LICENSE MIT). Files: main.py, render.py, news.json, README.md, LICENSE, RUN-NOTES.md, .makefun/owner.json. prompt.txt + __pycache__/ intentionally NOT committed.
+- Judging run: no local grade for this competition (server grades); entrypoint accepted by the harness.
 
 ## Submission
 - NOT submitted by this builder (parent submits). Claim code: n/a.
