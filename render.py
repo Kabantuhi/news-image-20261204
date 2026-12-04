@@ -34,9 +34,9 @@ REGION_COLORS = {
 
 def font(name, size):
     paths = {
-        "serif": "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-        "sans": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "sansb": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "serif": os.path.join(BASE, "fonts", "DejaVuSerif-Bold.ttf"),
+        "sans": os.path.join(BASE, "fonts", "DejaVuSans.ttf"),
+        "sansb": os.path.join(BASE, "fonts", "DejaVuSans-Bold.ttf"),
     }
     return ImageFont.truetype(paths[name], size)
 
